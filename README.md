@@ -55,3 +55,74 @@ It is **not** a medical device, is **not** FDA/CE approved, and must **never** b
 git clone https://github.com/Fearlex-creator/clarascan.git
 cd clarascan
 npm install
+```
+
+### Environment
+
+Create a `.env.local` file in the root:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+> The project is structured to support multiple providers (currently references Gemini + NVIDIA-style inference service).
+
+### Run
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173)
+
+### Build for production
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```
+clarascan/
+├── components/
+│   ├── UploadZone.tsx      # Drag & drop + validation
+│   └── AnalysisView.tsx    # Image viewer + findings dashboard
+├── services/
+│   └── nvidiaService.ts    # Inference service layer
+├── types.ts
+├── App.tsx
+└── ...
+```
+
+## How It Works (High Level)
+
+1. User uploads a chest X-ray image
+2. The image is sent to the analysis service
+3. Results return structured findings (condition, confidence, severity, optional coordinates)
+4. The UI renders bounding boxes on the image and a detailed report with charts
+
+## Roadmap
+
+- [ ] Better multi-provider support (OpenAI, local models, NVIDIA NIM/Clara)
+- [ ] DICOM support
+- [ ] Exportable PDF reports
+- [ ] Batch analysis mode
+- [ ] Improved explainability (attention maps)
+- [ ] Dark/light theme toggle
+
+## Contributing
+
+Pull requests and issues are welcome.  
+This project is intentionally kept lightweight so it can evolve quickly.
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+**Built by [Fearlex-creator](https://github.com/Fearlex-creator)**  
+Open source • Research-oriented • Not for clinical use
+```
