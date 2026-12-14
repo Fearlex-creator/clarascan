@@ -1,11 +1,57 @@
+# ClaraScan
 
-## Run Locally
+**AI-powered Chest X-ray Analyzer**
 
-**Prerequisites:**  Node.js
+Modern, fast web application that analyzes chest X-ray images, detects potential findings, shows confidence scores, and overlays bounding boxes — all with a clean clinical-style interface.
 
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)](https://vitejs.dev)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key or any other provider
-3. Run the app:
-   `npm run dev`
+---
+
+### ⚠️ Important Medical Disclaimer
+
+**ClaraScan is a research and educational prototype only.**  
+It is **not** a medical device, is **not** FDA/CE approved, and must **never** be used for clinical diagnosis, treatment decisions, or patient care. Always consult qualified medical professionals.
+
+---
+
+## Features
+
+- **Drag & drop upload** — supports common image formats (PNG, JPG) with size validation
+- **AI analysis** with confidence scores and severity indicators
+- **Visual overlays** — bounding boxes + optional heatmap-style highlighting on the X-ray
+- **Interactive findings panel** — click any finding to focus it on the image
+- **Confidence visualization** — clean bar charts powered by Recharts
+- **Fast feedback** — processing time displayed after each analysis
+- **Modern UI** — dark high-contrast viewer + clean light dashboard
+- **NVIDIA inference badge** — ready for integration with specialized medical models
+
+## Screenshots
+
+> Add real screenshots here for maximum impact:
+
+| Upload Zone | Analysis View (with overlays) | Findings + Confidence Graph |
+|-------------|-------------------------------|-----------------------------|
+| ![Upload](docs/upload.png) | ![Analysis](docs/analysis.png) | ![Report](docs/report.png) |
+
+## Tech Stack
+
+- **Frontend**: React 19 + TypeScript + Vite
+- **UI**: Tailwind-style utility classes + Lucide icons
+- **Charts**: Recharts
+- **Architecture**: Clean separation (`components/`, `services/`, `types.ts`)
+
+## Quick Start
+
+### Prerequisites
+- Node.js 18+ (recommended 20+)
+
+### Installation
+
+```bash
+git clone https://github.com/Fearlex-creator/clarascan.git
+cd clarascan
+npm install
